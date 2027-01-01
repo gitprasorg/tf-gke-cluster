@@ -1,10 +1,17 @@
 terraform {
-  required_version = ">= 1.3.0"
-
+  required_version = "1.17.3"
   required_providers {
     google = {
-      source  = "hashicorp/google"
-      version = "~> 6.0"
+      source = "hashicorp/google"
+    }
+  }
+
+  cloud {
+    hostname     = "app.terraform.io"
+    organization = "run"
+
+    workspaces {
+      name = "tf-gke-cluster"
     }
   }
 }
