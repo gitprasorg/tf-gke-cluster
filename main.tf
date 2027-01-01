@@ -56,7 +56,7 @@ resource "google_container_cluster" "gke" {
 
   # Keep the default pool and its node configuration inline to avoid a
   # temporary pool and the extra quota it would consume during replacement.
-  remove_default_node_pool = false
+  # remove_default_node_pool = false
   initial_node_count       = 3
 
   node_config {
