@@ -1,0 +1,47 @@
+name: tofu-checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version: 1.13.8
+
+      - name: Format
+        run: tofu fmt -check -recursive -diff
+
+      - name: Init (no backend)
+        run: tofu init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate
+        run: tofu validate
+
+      - uses: terraform-linters/setup-tflint@v6
+        with:
+          tflint_version: v0.65.0
+
+      - name: TFLint
+        run: |
+          tflint --init
+          tflint --recursive --config="$PWD/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Checkov (report only)
+        run: pipx run checkov==3.4.15 -d . --framework terraform --soft-fail
+
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact
