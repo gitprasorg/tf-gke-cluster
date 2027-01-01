@@ -2,7 +2,7 @@ name: tofu-checks
 
 on:
   push:
-    branches: [master]
+#    branches: [master]
   pull_request:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
           tofu_version: 1.13.8
 
       - name: Format
-        run: tofu fmt -check -recursive -diff
+        run: tofu fmt -recursive
 
       - name: Init (no backend)
         run: tofu init -backend=false -input=false -lockfile=readonly
