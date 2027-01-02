@@ -3,6 +3,21 @@
 ## Goal
 
 Maintain a fast-to-rebuild Terraform configuration for a GKE Standard cluster in the KodeKloud GCP playground, which expires after about one hour.
+> KK requirements/limits for gke  
+CPU Series: E2, N2  
+Region: All regions within US location  
+Supported OS:  
+Container-Optimized OS  
+Debian  
+Fedora  
+CentOS  
+Ubuntu  
+Limits >  Resource Limits:  
+Max vCPU Cores: 7  
+Max Total Storage: 250G  
+Max Disk Size: 50G  
+Max VMs: 5  
+Disk Type: Standard/Balanced/SSD  
 
 ## Hard infrastructure limits
 
