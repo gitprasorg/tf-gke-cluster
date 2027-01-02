@@ -24,7 +24,7 @@ In environments that permit it, ADC can be set up with `gcloud auth application-
 Copy the example to Terraform's automatically loaded `terraform.auto.tfvars` file, then replace its project ID and resource names as appropriate:
 
 ```sh
-cp terraform.tfvars.example terraform.auto.tfvars
+cp terraform.auto.tfvars.example terraform.auto.tfvars
 ```
 
 The local `terraform.auto.tfvars` file is gitignored; keep all playground-specific variable values there.
@@ -39,14 +39,21 @@ Keep `create_network = true`. Terraform creates a custom-mode VPC and one subnet
 
 Set `create_network = false`, and set `network_name` and `subnet_name` to existing resources. The subnet must be in the configured region, belong to that VPC, and already have both GKE-compatible secondary ranges. Set `pods_secondary_range_name` and `services_secondary_range_name` to the exact existing range names; the configuration checks that both names are present. CIDR inputs are ignored in this mode.
 
+# Auth to google
+```
+gcloud config set project <projectid>
+gcloud auth application-default login --no-launch-browser  
+gcloud services enable compute.googleapis.com container.googleapis.com  
+```
 ## Run Terraform
 
 Terraform initialization downloads the Google provider but does not create cloud resources. Then format and validate:
 
 ```sh
-terraform init
-make fmt
-make validate
+tf init
+tf fmt --recursive
+tf validate
+tf plan
 ```
 
 Review the inputs and the proposed changes before creating resources. To provision interactively, run `terraform apply` yourself. To remove resources before the playground expires, run `terraform destroy`. Do not remove the local state file while resources still exist; Terraform needs it to track them for cleanup.
